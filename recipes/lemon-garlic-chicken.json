@@ -1,0 +1,45 @@
+{
+  "name": "Lemon Garlic Chicken",
+  "description": "This lemon garlic chicken dish made with tender chicken breasts, butter, garlic, and lemon juice makes a quick and delicious meal in under 30 minutes.",
+  "servings": 3,
+  "prepTime": "25 min",
+  "tags": [],
+  "ingredients": [
+    {
+      "name": "Butter",
+      "amount": "2",
+      "unit": "tablespoons",
+      "category": "dairy"
+    },
+    {
+      "name": "Skinless, boneless chicken breast halves",
+      "amount": "3",
+      "unit": "",
+      "category": "meat"
+    },
+    {
+      "name": "Salt",
+      "amount": "1.5",
+      "unit": "teaspoons",
+      "category": "herbs"
+    },
+    {
+      "name": "Ground black pepper",
+      "amount": "1.5",
+      "unit": "teaspoons",
+      "category": "herbs"
+    },
+    {
+      "name": "Garlic powder, divided",
+      "amount": "2",
+      "unit": "tablespoons",
+      "category": "herbs"
+    },
+    {
+      "name": "Lemon, juiced",
+      "amount": "1",
+      "unit": "",
+      "category": "produce"
+    }
+  ]
+}

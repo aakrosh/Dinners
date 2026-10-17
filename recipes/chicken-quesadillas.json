@@ -1,0 +1,88 @@
+{
+  "name": "Chicken Quesadillas",
+  "description": "These classic chicken quesadillas are an easy weeknight dinner recipe. Golden and crispy, they're stuffed with seasoned chicken, bell pepper, onion, and cheese.",
+  "servings": 6,
+  "prepTime": "1 hr 5 min",
+  "tags": [
+    "content-type: recipe",
+    "locale: us",
+    "displaytype: recipe",
+    "shorttitle: chicken quesadillas",
+    "contentid: b0640c59-7479-4617-8e75-583cb55dad00",
+    "subsection: recipes"
+  ],
+  "ingredients": [
+    {
+      "name": "Boneless, skinless breasts",
+      "amount": "3",
+      "unit": "",
+      "category": "pantry"
+    },
+    {
+      "name": "Taco or Cajun seasoning",
+      "amount": "2",
+      "unit": "tbsp",
+      "category": "pantry"
+    },
+    {
+      "name": "Kosher salt",
+      "amount": "3/4",
+      "unit": "tsp",
+      "category": "herbs"
+    },
+    {
+      "name": "Black pepper",
+      "amount": "1/2",
+      "unit": "tsp",
+      "category": "herbs"
+    },
+    {
+      "name": "Olive oil",
+      "amount": "3",
+      "unit": "tbsp",
+      "category": "pantry"
+    },
+    {
+      "name": "Yellow onion, sliced",
+      "amount": "1",
+      "unit": "large",
+      "category": "produce"
+    },
+    {
+      "name": "Red, yellow, or green bell pepper, sliced",
+      "amount": "1",
+      "unit": "large",
+      "category": "herbs"
+    },
+    {
+      "name": "Salted butter",
+      "amount": "",
+      "unit": "to taste",
+      "category": "herbs"
+    },
+    {
+      "name": "Flour tortillas",
+      "amount": "12",
+      "unit": "small",
+      "category": "pantry"
+    },
+    {
+      "name": "C. grated cheese",
+      "amount": "3",
+      "unit": "",
+      "category": "dairy"
+    },
+    {
+      "name": "Hot sauce",
+      "amount": "",
+      "unit": "",
+      "category": "pantry"
+    },
+    {
+      "name": "Salsa, sour cream, cilantro, jalapeños, and sliced avocado, for serving",
+      "amount": "",
+      "unit": "",
+      "category": "dairy"
+    }
+  ]
+}

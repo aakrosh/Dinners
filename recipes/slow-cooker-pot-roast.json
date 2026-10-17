@@ -1,0 +1,63 @@
+{
+  "name": "Slow Cooker Pot Roast",
+  "description": "This slow cooker pot roast recipe is easy to make with chuck roast, potatoes, carrots, celery, and onion soup mix for tender, juicy results every time.",
+  "servings": 8,
+  "prepTime": "520 min",
+  "tags": [],
+  "ingredients": [
+    {
+      "name": "Chuck roast",
+      "amount": "4",
+      "unit": "pounds",
+      "category": "meat"
+    },
+    {
+      "name": "salt and pepper",
+      "amount": "",
+      "unit": "to taste",
+      "category": "herbs"
+    },
+    {
+      "name": "Olive oil",
+      "amount": "2",
+      "unit": "tablespoons",
+      "category": "pantry"
+    },
+    {
+      "name": "Packet dry onion soup mix",
+      "amount": "1",
+      "unit": "",
+      "category": "produce"
+    },
+    {
+      "name": "Water",
+      "amount": "1",
+      "unit": "cup",
+      "category": "pantry"
+    },
+    {
+      "name": "Carrots, chopped",
+      "amount": "3",
+      "unit": "",
+      "category": "produce"
+    },
+    {
+      "name": "Potatoes, peeled and cubed",
+      "amount": "3",
+      "unit": "",
+      "category": "produce"
+    },
+    {
+      "name": "Onion, chopped",
+      "amount": "1",
+      "unit": "",
+      "category": "produce"
+    },
+    {
+      "name": "Celery, chopped",
+      "amount": "1",
+      "unit": "stalk",
+      "category": "produce"
+    }
+  ]
+}

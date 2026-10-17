@@ -1,0 +1,93 @@
+{
+  "name": "One-Skillet Roasted BBQ Chicken and Vegetables",
+  "description": "This one-skillet dish from Julie Wampler of Table For Two includes your meat and veggies and is made directly on the grill for a quick and easy dinner any night of the week!",
+  "servings": 4,
+  "prepTime": "80 min",
+  "tags": [],
+  "ingredients": [
+    {
+      "name": "Ketchup",
+      "amount": "0.75",
+      "unit": "cup",
+      "category": "pantry"
+    },
+    {
+      "name": "Dark brown sugar",
+      "amount": "2",
+      "unit": "tablespoons",
+      "category": "pantry"
+    },
+    {
+      "name": "Molasses",
+      "amount": "1",
+      "unit": "tablespoon",
+      "category": "pantry"
+    },
+    {
+      "name": "Apple cider vinegar",
+      "amount": "2",
+      "unit": "teaspoons",
+      "category": "produce"
+    },
+    {
+      "name": "Garlic powder",
+      "amount": "0.5",
+      "unit": "teaspoon",
+      "category": "herbs"
+    },
+    {
+      "name": "Liquid smoke",
+      "amount": "0.5",
+      "unit": "teaspoon",
+      "category": "pantry"
+    },
+    {
+      "name": "Salt",
+      "amount": "0.5",
+      "unit": "teaspoon",
+      "category": "herbs"
+    },
+    {
+      "name": "Pepper",
+      "amount": "0.5",
+      "unit": "teaspoon",
+      "category": "herbs"
+    },
+    {
+      "name": "Cayenne pepper",
+      "amount": "0.125",
+      "unit": "teaspoon",
+      "category": "herbs"
+    },
+    {
+      "name": "Baking potatoes, cut into quarters",
+      "amount": "2",
+      "unit": "medium",
+      "category": "produce"
+    },
+    {
+      "name": "Carrots, cut into 1-inch chunks",
+      "amount": "3",
+      "unit": "large",
+      "category": "produce"
+    },
+    {
+      "name": "Brussels sprouts, halved",
+      "amount": "6",
+      "unit": "",
+      "category": "produce"
+    },
+    {
+      "name": "Boneless, skinless chicken thighs",
+      "amount": "1.5",
+      "unit": "pounds",
+      "category": "meat"
+    },
+    {
+      "name": "Reynolds Wrap® Non-Stick Foil",
+      "amount": "",
+      "unit": "",
+      "category": "pantry"
+    }
+  ]
+}
