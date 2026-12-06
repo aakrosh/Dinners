@@ -226,10 +226,11 @@ def _find_recipe(obj):
 def _parse_duration(iso: str) -> str:
     if not iso:
         return ""
-    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?", iso)
+    m = re.match(r"P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?", iso)
     if not m:
         return ""
-    h, mn = m.group(1), m.group(2)
+    total = sum(int(g or 0) * k for g, k in zip(m.groups(), (1440, 60, 1)))
+    h, mn = divmod(total, 60)
     parts = []
     if h:  parts.append(f"{h} hr")
     if mn: parts.append(f"{mn} min")
@@ -308,7 +309,10 @@ def main():
     keywords = schema.get("keywords", "") or ""
     if isinstance(keywords, list):
         keywords = ", ".join(keywords)
-    tags = [t.strip().lower() for t in re.split(r"[,;]", keywords) if t.strip()][:6]
+    # Skip CMS metadata some sites put in keywords (e.g. "content-type: recipe")
+    tags = [t.strip().lower() for t in re.split(r"[,;]", keywords)
+            if t.strip() and ":" not in t
+            and t.strip().lower() != "publisher-tested"][:6]
 
     raw_ings = schema.get("recipeIngredient", [])
     ingredients = [parse_ingredient(s) for s in raw_ings if s.strip()]

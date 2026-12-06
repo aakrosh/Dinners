@@ -2,9 +2,10 @@
   "name": "Beef Stroganoff",
   "description": "This creamy beef stroganoff is made with tender beef, hearty mushrooms, broth, mustard, white wine, and sour cream for the most delicious results!",
   "servings": 8,
-  "prepTime": "90 min",
+  "prepTime": "1 hr 30 min",
   "tags": [
-    "publisher-tested"
+    "beef",
+    "comfort"
   ],
   "ingredients": [
     {
