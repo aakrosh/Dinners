@@ -1,0 +1,55 @@
+{
+  "name": "Hot Dogs (Classic or Vegan)",
+  "description": "Grilled or pan-seared hot dogs in toasted buns with all the fixings. Use beef or plant-based dogs, or buy a pack of each.",
+  "servings": 4,
+  "prepTime": "15 min",
+  "tags": [
+    "quick",
+    "easy",
+    "vegan option"
+  ],
+  "ingredients": [
+    {
+      "name": "Hot dogs (beef or plant-based)",
+      "amount": "8",
+      "unit": "",
+      "category": "meat"
+    },
+    {
+      "name": "Hot dog buns",
+      "amount": "8",
+      "unit": "",
+      "category": "pantry"
+    },
+    {
+      "name": "Yellow onion",
+      "amount": "1",
+      "unit": "",
+      "category": "produce"
+    },
+    {
+      "name": "Yellow mustard",
+      "amount": "",
+      "unit": "to taste",
+      "category": "pantry"
+    },
+    {
+      "name": "Ketchup",
+      "amount": "",
+      "unit": "to taste",
+      "category": "pantry"
+    },
+    {
+      "name": "Sweet pickle relish",
+      "amount": "",
+      "unit": "to taste",
+      "category": "pantry"
+    },
+    {
+      "name": "Sauerkraut",
+      "amount": "1",
+      "unit": "cup",
+      "category": "pantry"
+    }
+  ]
+}
