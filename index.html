@@ -820,7 +820,7 @@ const S = {
   recipes:  {},        // slug -> recipe object
   order:    [],        // slug order from index.json
   selected: new Set(), // selected recipe slugs
-  checked:  new Set(), // "slug::i" keys for items already-have
+  checked:  new Set(), // lowercased ingredient names already-have
   extras:   [],        // [{id, name, done}] custom items added manually
   view:     'recipes',
 };
@@ -983,29 +983,12 @@ function renderGrocery() {
   const names = [...S.selected].filter(s => S.recipes[s]).map(s => S.recipes[s].name);
   recipes.textContent = names.join(', ');
 
-  // Group by category
-  const byCat = {};
-  [...S.selected].forEach(slug => {
-    const r = S.recipes[slug];
-    if (!r) return;
-    (r.ingredients || []).forEach((ing, i) => {
-      const cat = ing.category || 'other';
-      if (!byCat[cat]) byCat[cat] = [];
-      byCat[cat].push({ slug, recipeName: r.name, ing, key: `${slug}::${i}` });
-    });
-  });
-
-  const cats = [
-    ...CAT_ORDER.filter(c => byCat[c]),
-    ...Object.keys(byCat).filter(c => !CAT_ORDER.includes(c)),
-  ];
-
+  const byCat = groceryItems();
   const multiRecipe = S.selected.size > 1;
 
-  listEl.innerHTML = cats.map(cat => {
-    const rows = byCat[cat].map(({ slug, recipeName, ing, key }) => {
-      const done   = S.checked.has(key);
-      const amount = [ing.amount, ing.unit].filter(Boolean).join(' ');
+  listEl.innerHTML = sortedCats(byCat).map(cat => {
+    const rows = byCat[cat].map(({ key, name, amount, sources }) => {
+      const done = S.checked.has(key);
       return `<div class="grocery-item${done ? ' done' : ''}"
                    data-key="${x(key)}"
                    role="checkbox"
@@ -1018,8 +1001,8 @@ function renderGrocery() {
           </svg>
         </div>
         <div class="item-body">
-          <div class="item-name">${x(ing.name)}</div>
-          ${multiRecipe ? `<div class="item-source">${x(recipeName)}</div>` : ''}
+          <div class="item-name">${x(name)}</div>
+          ${multiRecipe ? `<div class="item-source">${x(sources.join(', '))}</div>` : ''}
         </div>
         <div class="item-amount">${x(amount)}</div>
       </div>`;
@@ -1194,25 +1177,12 @@ function buildShareText() {
   if (names.length) lines.push(`From: ${names.join(', ')}`);
   lines.push('');
 
-  const byCat = {};
-  [...S.selected].forEach(slug => {
-    const r = S.recipes[slug];
-    if (!r) return;
-    (r.ingredients || []).forEach((ing, i) => {
-      if (S.checked.has(`${slug}::${i}`)) return; // skip already-have items
-      const cat = ing.category || 'other';
-      if (!byCat[cat]) byCat[cat] = [];
-      byCat[cat].push(ing);
-    });
-  });
-
-  const cats = [...CAT_ORDER.filter(c => byCat[c]), ...Object.keys(byCat).filter(c => !CAT_ORDER.includes(c))];
-  cats.forEach(cat => {
+  const byCat = groceryItems();
+  sortedCats(byCat).forEach(cat => {
+    const items = byCat[cat].filter(it => !S.checked.has(it.key)); // skip already-have items
+    if (!items.length) return;
     lines.push((CAT_LABELS[cat] || cat).toUpperCase());
-    byCat[cat].forEach(ing => {
-      const amt = [ing.amount, ing.unit].filter(Boolean).join(' ');
-      lines.push(`• ${ing.name}${amt ? ' — ' + amt : ''}`);
-    });
+    items.forEach(it => lines.push(`• ${it.name}${it.amount ? ' — ' + it.amount : ''}`));
     lines.push('');
   });
 
@@ -1230,6 +1200,80 @@ function buildShareText() {
    Helpers
 ───────────────────────────────────────────────────────────────────── */
 function state(slug) { return S.recipes[slug] || {}; }
+
+// Merge same-named ingredients across selected recipes → { cat: [item] }.
+// Item: { key, name, amount, sources }. Category comes from the first recipe.
+function groceryItems() {
+  const byName = new Map();
+  [...S.selected].forEach(slug => {
+    const r = S.recipes[slug];
+    if (!r) return;
+    (r.ingredients || []).forEach(ing => {
+      const key = String(ing.name || '').trim().toLowerCase();
+      if (!key) return;
+      let it = byName.get(key);
+      if (!it) byName.set(key, it = { key, name: ing.name, cat: ing.category || 'other', parts: [], sources: [] });
+      it.parts.push(ing);
+      if (!it.sources.includes(r.name)) it.sources.push(r.name);
+    });
+  });
+  const byCat = {};
+  byName.forEach(it => {
+    it.amount = combineAmounts(it.parts);
+    (byCat[it.cat] ||= []).push(it);
+  });
+  return byCat;
+}
+
+function sortedCats(byCat) {
+  return [...CAT_ORDER.filter(c => byCat[c]), ...Object.keys(byCat).filter(c => !CAT_ORDER.includes(c))];
+}
+
+// Sum numeric amounts that share a unit; list anything else once.
+// e.g. [2 tbsp, 1/2 tbsp, 1 cup, "to taste"] → "2 1/2 tbsp + 1 cup + to taste"
+function combineAmounts(parts) {
+  const sums = new Map(), other = [];
+  parts.forEach(({ amount, unit }) => {
+    const raw = String(unit || '').trim();
+    const u = UNIT_ALIAS[raw.toLowerCase()] || raw;
+    const q = parseQty(amount);
+    if (q != null) sums.set(u, (sums.get(u) || 0) + q);
+    else {
+      const s = [amount, unit].filter(Boolean).join(' ');
+      if (s && !other.includes(s)) other.push(s);
+    }
+  });
+  const summed = [...sums].map(([u, n]) => [n, u === 'cup' && n > 1 ? 'cups' : u])
+    .map(([n, u]) => [fmtQty(n), u].filter(Boolean).join(' '));
+  return [...summed, ...other].join(' + ');
+}
+
+const UNIT_ALIAS = {
+  teaspoon: 'tsp', teaspoons: 'tsp', tsp: 'tsp',
+  tablespoon: 'tbsp', tablespoons: 'tbsp', tbsp: 'tbsp',
+  cup: 'cup', cups: 'cup',
+  pound: 'lb', pounds: 'lb', lb: 'lb', lbs: 'lb',
+  ounce: 'oz', ounces: 'oz', oz: 'oz',
+};
+const UNICODE_FRAC = { '¼': '1/4', '½': '1/2', '¾': '3/4', '⅓': '1/3', '⅔': '2/3', '⅛': '1/8' };
+
+// "2", "1.5", "3/4", "1 1/2", "1½" → number; anything else → null
+function parseQty(s) {
+  s = String(s || '').replace(/[¼½¾⅓⅔⅛]/g, c => ' ' + UNICODE_FRAC[c]);
+  // whole, or fraction, or "whole fraction" (space required so "12/3" isn't 1 + 2/3)
+  const m = s.trim().match(/^(?:(\d+(?:\.\d+)?)|(?:(\d+)\s+)?(\d+)\/([1-9]\d*))$/);
+  if (!m) return null;
+  return m[1] != null ? +m[1] : (m[2] ? +m[2] : 0) + m[3] / m[4];
+}
+
+function fmtQty(n) {
+  const whole = Math.floor(n + 0.01), frac = n - whole;
+  if (Math.abs(frac) < 0.01) return String(whole);
+  const f = [[1/8, '1/8'], [1/4, '1/4'], [1/3, '1/3'], [1/2, '1/2'], [2/3, '2/3'], [3/4, '3/4']]
+    .find(([v]) => Math.abs(v - frac) < 0.01);
+  if (f) return whole ? `${whole} ${f[1]}` : f[1];
+  return String(Math.round(n * 100) / 100);
+}
 
 // HTML-escape
 function x(s) {
